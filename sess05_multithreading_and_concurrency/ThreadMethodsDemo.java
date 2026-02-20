@@ -1,0 +1,80 @@
+package edu.adse2501.sess05_multithreading_and_concurrency;
+
+/**
+ * Constructor to set the name of the thread
+ * @author Administrator
+ */
+class MyThread extends Thread {
+
+    public MyThread(String name) {
+        super(name);
+    }
+
+    @Override
+    public void run() {
+        System.out.println( getName() + " is running");
+        
+        // Demonstrate the sleep method
+        try
+        {
+            System.out.println(getName() + " is sleeping for 2 seconds");
+            Thread.sleep(2000);
+        }catch(InterruptedException ie)
+        {
+            // Print error message when the Thread is interrupted
+            System.err.println(this.getName() + " was Interrupted!");
+            System.err.println("Error: " + ie.getLocalizedMessage());
+            Thread.currentThread().interrupt(); // Preserve interrupted status
+        }
+        // Print completion message after the loop completes
+        System.out.println(this.getName() + " has finished executing!");
+    }     
+}
+/**
+ * Java program to demonstrate various method
+ * @author Administrator
+ */
+public class ThreadMethodsDemo {
+    public static void main(String[] args) {
+        // 1. Demonstrate the setName() and getName()
+        MyThread thread1 = new MyThread("Thread-1"); // Set the name using the constructor
+        System.out.println("Name of Thread1 is: " + thread1.getName()); // Obtain/get the thread's name
+        thread1.setName("Renamed Thread-1"); // Modifying/change the name using the setter/mutator
+        System.out.println("New name of 'thread-1' is: " + thread1.getName());
+        
+        // 2. Demonstrate setPriority() and getPriority()
+        thread1.setPriority(Thread.MAX_PRIORITY); // Set thread1's priority to the highest i.e 10
+        System.out.println("Priority of 'thread1' is: " + thread1.getPriority());
+        
+        // 3. Demonstrate isAlive()
+        System.out.println("Thread1 is alive: " + thread1.isAlive());
+        
+        // 4. Demonstrate start()
+        System.out.println("Starting 'thread1'...");
+        thread1.start();
+        
+        // 5. Demonstrate isDaemon() to find out if 'thread1' is Daemon thread
+        System.out.println("Thread1 is Daemon thread: " + thread1.isDaemon());
+        System.out.println("Thread1 is alive: " + thread1.isAlive());
+        
+        // 6. Demonstrate join()
+        try
+        {
+            System.out.println("Waiting for 'thread1' to complete...");
+            thread1.join(); // main thread waits for thread1 to complete
+            System.out.println("Thread1 has completed!");
+        }catch(InterruptedException ie)
+        {
+            System.err.println("Main thread was interrupted while waiting");
+        }
+        
+        // 7. Demonstrate isAlive() again
+        System.out.println("Thread1 is alive after completion? " + thread1.isAlive());
+        
+        // 8. Demonstrate Thread.current Thread()
+        System.out.println("Current thread is: " + Thread.currentThread().getName());
+        
+        // 9. Demonstrate activeCount()
+        System.out.println("Active thread count: " + Thread.activeCount());
+    }
+}
